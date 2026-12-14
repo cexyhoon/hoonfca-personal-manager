@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>HoonFCA Personal Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><div class="mark">H</div><div><h1>HoonFCA Manager</h1><p>Personal · Local device only</p></div><span id="state" class="pill">Not connected</span></header>
+    <section class="notice"><b>Privacy first</b><p>Session data stays in this running process on your device. Do not share Cookie/FBState with anyone. Closing the server clears the active session.</p></section>
+    <section id="importCard" class="card">
+      <h2>Import Facebook session</h2>
+      <div class="tabs"><button class="tab active" data-type="appstate">FBState JSON</button><button class="tab" data-type="cookie">Cookie Header</button></div>
+      <textarea id="sessionInput" spellcheck="false" placeholder='Paste FBState JSON array here...'></textarea>
+      <button id="importBtn" class="primary">Import & validate session</button>
+      <p class="hint">Only import a session you own. Checkpoints, CAPTCHA and two-factor verification must be completed through Facebook's official flow.</p>
+      <p id="error" class="error"></p>
+    </section>
+    <section id="sessionCard" class="card hidden">
+      <div class="row"><h2>Session status</h2><span class="pill good">Connected</span></div>
+      <p class="muted">Facebook User ID</p><div class="uid" id="userID">—</div>
+      <div class="actions"><button id="cookieBtn">View Cookie Header</button><button id="stateBtn">View FBState</button></div>
+      <pre id="output" class="hidden"></pre>
+      <div class="actions"><button id="copyBtn">Copy output</button><button id="downloadBtn">Download JSON</button></div>
+      <button id="clearBtn" class="danger">Clear session from memory</button>
+    </section>
+    <footer>HoonFCA Personal Manager · v0.1.0 · 127.0.0.1 only</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body></html>
