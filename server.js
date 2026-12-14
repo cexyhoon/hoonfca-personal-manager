@@ -59,7 +59,7 @@ async function handle(req, res) {
         credentials = { appState };
       } else if (body.type === "cookie") {
         const Cookie = String(body.value || "").trim();
-        if (!Cookie || !/(^|;\\s*)c_user=/.test(Cookie) || !/(^|;\\s*)xs=/.test(Cookie)) return send(res, 400, { error: "Cookie Header-এ c_user এবং xs থাকা প্রয়োজন।" });
+        if (!Cookie || !/(^|;\s*)c_user=/.test(Cookie) || !/(^|;\s*)xs=/.test(Cookie)) return send(res, 400, { error: "Cookie Header-এ c_user এবং xs থাকা প্রয়োজন।" });
         credentials = { Cookie };
       } else return send(res, 400, { error: "Unknown import type." });
 
